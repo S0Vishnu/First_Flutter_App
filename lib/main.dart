@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
-// IMPORT NEW NAV + PAGES
-import 'package:flutter_application_1/components/app_bottom_nav.dart';
-import 'package:flutter_application_1/pages/tasks_page.dart';
-import 'package:flutter_application_1/pages/money_page.dart';
-import 'package:flutter_application_1/pages/dashboard_page.dart';
+import 'firebase_options.dart';
+import 'pages/login_page.dart';
+import 'main_navigation.dart'; // moved out for clarity; see below
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(const MyApp());
 }
 
@@ -18,67 +20,43 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Routine Checkup',
+
       theme: ThemeData(
         brightness: Brightness.dark,
         scaffoldBackgroundColor: const Color(0xFF0D0D0D),
-
-        textTheme: const TextTheme(
-          bodyMedium: TextStyle(color: Colors.white, fontSize: 16),
-          titleLarge: TextStyle(
-            color: Colors.white,
-            fontSize: 20,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-
         useMaterial3: true,
-        splashFactory: InkSparkle.splashFactory,
-
-        appBarTheme: AppBarTheme(
-          backgroundColor: Colors.white.withValues(alpha: 0.02),
-          elevation: 0,
-        ),
-
-        elevatedButtonTheme: ElevatedButtonThemeData(
-          style: ButtonStyle(
-            backgroundColor: WidgetStatePropertyAll(Color(0x22FFFFFF)),
-            shadowColor: WidgetStatePropertyAll(Colors.transparent),
-            shape: WidgetStatePropertyAll(
-              RoundedRectangleBorder(
-                borderRadius: BorderRadius.all(Radius.circular(16)),
-              ),
-            ),
-          ),
-        ),
-
-        cardColor: Colors.transparent,
       ),
 
-      home: const MainNavigation(),
+      home: const AuthGate(),
     );
   }
 }
 
-class MainNavigation extends StatefulWidget {
-  const MainNavigation({super.key});
-
-  @override
-  State<MainNavigation> createState() => _MainNavigationState();
-}
-
-class _MainNavigationState extends State<MainNavigation> {
-  int _index = 0;
-
-  final screens = const [TasksPage(), MoneyPage(), DashboardPage()];
+class AuthGate extends StatelessWidget {
+  const AuthGate({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: screens[_index],
-      bottomNavigationBar: AppBottomNav(
-        currentIndex: _index,
-        onTap: (i) => setState(() => _index = i),
-      ),
+    return StreamBuilder<User?>(
+      stream: FirebaseAuth.instance.authStateChanges(),
+      builder: (context, snap) {
+        if (snap.connectionState == ConnectionState.waiting) {
+          return const Scaffold(
+            body: Center(child: CircularProgressIndicator()),
+          );
+        }
+
+        final user = snap.data;
+        print("AUTH STATE USER: $user");
+
+        // Logged in (Google or Guest)
+        if (user != null) {
+          return const MainNavigation();
+        }
+
+        // Not logged in
+        return const LoginPage();
+      },
     );
   }
 }

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1027471346276",
+    "project_id": "vishnu-routine-check-2025",
+    "storage_bucket": "vishnu-routine-check-2025.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1027471346276:android:90e53b8582b1a84a992d71",
+        "android_client_info": {
+          "package_name": "com.example.flutter_application_1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAmB9kLKcxbKG_VQsABYDnt3A8MYIUE_Ko"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
