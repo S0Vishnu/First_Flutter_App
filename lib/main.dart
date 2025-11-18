@@ -1,14 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 
 import 'firebase_options.dart';
 import 'pages/login_page.dart';
-import 'main_navigation.dart'; // moved out for clarity; see below
+import 'main_navigation.dart';
+import 'utils/timezone_helper.dart';
+import 'services/notification_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
+  if (!kIsWeb) {
+    await TimeZoneHelper.initialize();
+    await NotificationService.init();
+  }
+
   runApp(const MyApp());
 }
 
