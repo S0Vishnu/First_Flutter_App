@@ -63,6 +63,7 @@ class DefaultFirebaseOptions {
     messagingSenderId: '1027471346276',
     projectId: 'vishnu-routine-check-2025',
     storageBucket: 'vishnu-routine-check-2025.firebasestorage.app',
+    iosClientId: '1027471346276-hpg4ri78b5lvoh8l67nsupf9m3l7d5ao.apps.googleusercontent.com',
     iosBundleId: 'com.example.flutterApplication1',
   );
 
@@ -72,6 +73,7 @@ class DefaultFirebaseOptions {
     messagingSenderId: '1027471346276',
     projectId: 'vishnu-routine-check-2025',
     storageBucket: 'vishnu-routine-check-2025.firebasestorage.app',
+    iosClientId: '1027471346276-hpg4ri78b5lvoh8l67nsupf9m3l7d5ao.apps.googleusercontent.com',
     iosBundleId: 'com.example.flutterApplication1',
   );
 
@@ -83,4 +85,5 @@ class DefaultFirebaseOptions {
     authDomain: 'vishnu-routine-check-2025.firebaseapp.com',
     storageBucket: 'vishnu-routine-check-2025.firebasestorage.app',
   );
+
 }
